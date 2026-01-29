@@ -44,7 +44,7 @@ const Login = () => {
   };
 
   return (
-    <div style={{
+    <div className="login-container" style={{
       minHeight: "100vh",
       display: "flex",
       position: "relative",
@@ -52,7 +52,7 @@ const Login = () => {
       background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
     }}>
       {/* Left Side - Branding & Info */}
-      <div style={{
+      <div className="login-left" style={{
         flex: 1,
         display: "flex",
         flexDirection: "column",
@@ -198,7 +198,7 @@ const Login = () => {
       }}></div>
 
       {/* Right Side - Login Form */}
-      <div style={{
+      <div className="login-right" style={{
         flex: "0 0 40%",
         display: "flex",
         alignItems: "center",
@@ -208,12 +208,12 @@ const Login = () => {
         zIndex: 3,
         padding: "40px",
       }}>
-        <div style={{
+        <div className="login-form-container" style={{
           width: "100%",
           maxWidth: "400px",
         }}>
           {/* Welcome Text */}
-          <div style={{ marginBottom: "40px" }}>
+          <div className="login-welcome" style={{ marginBottom: "40px" }}>
             <h2 style={{
               fontSize: "32px",
               fontWeight: "700",
@@ -231,7 +231,7 @@ const Login = () => {
           </div>
 
           {/* Login Form */}
-          <form onSubmit={handleSubmit}>
+          <form className="login-form" onSubmit={handleSubmit}>
             <div style={{ marginBottom: "24px" }}>
               <label style={{
                 display: "block",
@@ -375,7 +375,7 @@ const Login = () => {
           </form>
 
           {/* Security Notice */}
-          <div style={{
+          <div className="login-security" style={{
             marginTop: "30px",
             padding: "16px",
             background: "linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%)",
@@ -411,6 +411,59 @@ const Login = () => {
         @keyframes spin {
           0% { transform: rotate(0deg); }
           100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile Responsive Styles for Login */
+        @media (max-width: 768px) {
+          .login-container {
+            flex-direction: column !important;
+          }
+          
+          .login-left {
+            display: none !important;
+          }
+          
+          .login-right {
+            flex: 1 !important;
+            padding: 24px !important;
+          }
+          
+          .login-form-container {
+            max-width: 100% !important;
+          }
+          
+          .login-welcome h2 {
+            font-size: 24px !important;
+          }
+          
+          .login-welcome p {
+            font-size: 14px !important;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .login-right {
+            padding: 20px !important;
+          }
+          
+          .login-welcome h2 {
+            font-size: 22px !important;
+          }
+          
+          .login-form input {
+            padding: 12px 14px 12px 45px !important;
+            font-size: 14px !important;
+          }
+          
+          .login-form button {
+            padding: 14px !important;
+            font-size: 15px !important;
+          }
+          
+          .login-security {
+            padding: 12px !important;
+            font-size: 12px !important;
+          }
         }
       `}</style>
     </div>

@@ -4,7 +4,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 
 const AddProduct = () => {
-  const { addProduct } = useContext(AppContext);
+  const { addProduct, categories } = useContext(AppContext);
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -16,21 +16,32 @@ const AddProduct = () => {
     stock: "",
   });
 
-  const categories = {
-    "Cables": ["Type-C", "Micro USB", "iPhone Lightning", "Other"],
-    "Chargers": ["Fast Charger", "Normal Charger", "iPhone Charger", "Wireless Charger", "Other"],
-    "Audio": ["Earbuds", "Handsfree", "AirPods", "Bluetooth Speaker", "Other"],
-    "Accessories": ["OTG", "Connector", "Phone Holder", "Ring Holder", "Other"],
-    "Power Banks": ["5000mAh", "10000mAh", "20000mAh", "30000mAh", "Other"],
-    "Mobile Phones": ["Keypad", "Touch", "Other"],
-    "Other": ["General"],
+  // Get subcategories for selected category
+  const getSubCategories = () => {
+    if (!categories || categories.length === 0) return [];
+    const selectedCategory = categories.find(cat => cat.name === formData.category);
+    return selectedCategory?.subCategories || [];
   };
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    
+    // If category changes, reset subcategory
+    if (name === "category") {
+      const selectedCat = categories?.find(cat => cat.name === value);
+      const hasSubCategories = selectedCat?.subCategories?.length > 0;
+      
+      setFormData({
+        ...formData,
+        category: value,
+        subCategory: hasSubCategories ? "" : "General",
+      });
+    } else {
+      setFormData({
+        ...formData,
+        [name]: value,
+      });
+    }
   };
 
   const calculateProfit = () => {
@@ -127,18 +138,23 @@ const AddProduct = () => {
                 id="category"
                 name="category"
                 value={formData.category}
-                onChange={(e) => {
-                  setFormData({ ...formData, category: e.target.value, subCategory: "" });
-                }}
+                onChange={handleChange}
                 required
               >
                 <option value="">Select Category</option>
-                {Object.keys(categories).map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
+                {categories && categories.length > 0 ? (
+                  categories.map((cat) => (
+                    <option key={cat.id} value={cat.name}>
+                      {cat.name}
+                    </option>
+                  ))
+                ) : (
+                  <option value="" disabled>Loading categories...</option>
+                )}
               </select>
+              <small style={{ fontSize: "12px", color: "var(--text-light)", marginTop: "4px", display: "block" }}>
+                💡 Manage categories from <Link to="/categories" style={{ color: "var(--secondary-color)" }}>Category Management</Link>
+              </small>
             </div>
 
             <div className="form-group">
@@ -153,14 +169,26 @@ const AddProduct = () => {
                 required
                 disabled={!formData.category}
               >
-                <option value="">Select Sub-Category</option>
-                {formData.category &&
-                  categories[formData.category]?.map((subCat) => (
-                    <option key={subCat} value={subCat}>
-                      {subCat}
-                    </option>
-                  ))}
+                {!formData.category ? (
+                  <option value="">Select category first</option>
+                ) : getSubCategories().length > 0 ? (
+                  <>
+                    <option value="">Select Sub-Category</option>
+                    {getSubCategories().map((subCat) => (
+                      <option key={subCat} value={subCat}>
+                        {subCat}
+                      </option>
+                    ))}
+                  </>
+                ) : (
+                  <option value="General">General (No subcategories)</option>
+                )}
               </select>
+              {formData.category && getSubCategories().length === 0 && (
+                <small style={{ fontSize: "12px", color: "var(--info-color)", marginTop: "4px", display: "block" }}>
+                  💡 No subcategories defined for this category. "General" is auto-selected.
+                </small>
+              )}
             </div>
 
             <div className="form-group">

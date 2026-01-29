@@ -11,6 +11,7 @@ import mobileRoutes from './routes/mobileRoutes.js';
 import saleRoutes from './routes/saleRoutes.js';
 import transactionRoutes from './routes/transactionRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
+import categoryRoutes from './routes/categoryRoutes.js';
 import authMiddleware from './middlewares/authMiddleware.js';
 
 const app = express();
@@ -41,6 +42,7 @@ app.use('/api/mobiles', authMiddleware, mobileRoutes);
 app.use('/api/sales', authMiddleware, saleRoutes);
 app.use('/api/transactions', authMiddleware, transactionRoutes);
 app.use('/api/settings', authMiddleware, settingsRoutes);
+app.use('/api/categories', authMiddleware, categoryRoutes);
 
 // Serve frontend build
 app.use(express.static(path.join(__dirname, 'frontend', 'build')));

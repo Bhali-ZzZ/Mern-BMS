@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
 import { toast } from "react-toastify";
 
-const Navbar = () => {
+const Navbar = ({ toggleMobileMenu }) => {
   const navigate = useNavigate();
   const [currentDateTime, setCurrentDateTime] = useState(new Date());
   const [searchQuery, setSearchQuery] = useState("");
@@ -183,12 +183,21 @@ const Navbar = () => {
 
   return (
     <div className="navbar">
+      {/* Mobile Menu Button */}
+      <button 
+        className="mobile-menu-btn" 
+        onClick={toggleMobileMenu}
+        aria-label="Toggle Menu"
+      >
+        ☰
+      </button>
+
       <div className="navbar-left">
         <h1>📱 Bilal Mobile Shop - Admin Panel</h1>
       </div>
       
       {/* Quick Search */}
-      <div style={{ position: "relative", flex: 1, maxWidth: "400px", margin: "0 20px" }}>
+      <div className="navbar-search-container" style={{ position: "relative", flex: 1, maxWidth: "400px", margin: "0 20px" }}>
         <div className="search-box" style={{ width: "100%" }}>
           <span>🔍</span>
           <input

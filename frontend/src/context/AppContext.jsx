@@ -1,5 +1,5 @@
 import { createContext, useState, useEffect } from "react";
-import { productAPI, mobileAPI, saleAPI, transactionAPI, settingsAPI } from "../services/api";
+import { productAPI, mobileAPI, saleAPI, transactionAPI, settingsAPI, categoryAPI } from "../services/api";
 import { toast } from "react-toastify";
 
 export const AppContext = createContext();
@@ -10,6 +10,7 @@ const AppContextProvider = ({ children }) => {
   const [mobileModels, setMobileModels] = useState([]);
   const [sales, setSales] = useState([]);
   const [transactions, setTransactions] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [settings, setSettings] = useState({
     depositProfitPer1000: 10,
     withdrawProfitPer1000: 20,
@@ -32,6 +33,7 @@ const AppContextProvider = ({ children }) => {
         fetchSales(),
         fetchTransactions(),
         fetchSettings(),
+        fetchCategories(),
       ]);
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -291,6 +293,67 @@ const AppContextProvider = ({ children }) => {
     return transactions.reduce((sum, trans) => sum + (trans.profit || 0), 0);
   };
 
+  // ============ CATEGORIES ============
+  const fetchCategories = async () => {
+    try {
+      const response = await categoryAPI.getAll();
+      console.log("Categories response:", response.data);
+      const categoriesWithId = response.data.data.map((category) => ({
+        ...category,
+        id: category._id,
+      }));
+      console.log("Categories with ID:", categoriesWithId);
+      setCategories(categoriesWithId);
+    } catch (error) {
+      console.error("Error fetching categories:", error);
+      console.error("Error details:", error.response?.data);
+      toast.error("Failed to load categories");
+    }
+  };
+
+  const addCategory = async (category) => {
+    try {
+      const response = await categoryAPI.create(category);
+      const newCategory = {
+        ...response.data.data,
+        id: response.data.data._id,
+      };
+      setCategories([...categories, newCategory]);
+      toast.success("Category added successfully!");
+    } catch (error) {
+      console.error("Error adding category:", error);
+      toast.error(error.response?.data?.message || "Failed to add category");
+    }
+  };
+
+  const updateCategory = async (id, updatedCategory) => {
+    try {
+      const response = await categoryAPI.update(id, updatedCategory);
+      const updated = {
+        ...response.data.data,
+        id: response.data.data._id,
+      };
+      setCategories(categories.map((c) => (c.id === id ? updated : c)));
+      // Refresh products as category name might have changed
+      await fetchProducts();
+      toast.success("Category updated successfully!");
+    } catch (error) {
+      console.error("Error updating category:", error);
+      toast.error(error.response?.data?.message || "Failed to update category");
+    }
+  };
+
+  const deleteCategory = async (id) => {
+    try {
+      await categoryAPI.delete(id);
+      setCategories(categories.filter((c) => c.id !== id));
+      toast.success("Category deleted successfully!");
+    } catch (error) {
+      console.error("Error deleting category:", error);
+      toast.error(error.response?.data?.message || "Failed to delete category");
+    }
+  };
+
   const value = {
     // State
     products,
@@ -298,6 +361,7 @@ const AppContextProvider = ({ children }) => {
     sales,
     transactions,
     settings,
+    categories,
     loading,
     
     // Product functions
@@ -323,6 +387,12 @@ const AppContextProvider = ({ children }) => {
     // Settings functions
     updateSettings,
     fetchSettings,
+    
+    // Category functions
+    addCategory,
+    updateCategory,
+    deleteCategory,
+    fetchCategories,
     
     // Utility functions
     calculateTransactionProfit,

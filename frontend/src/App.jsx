@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -10,12 +10,37 @@ import Dashboard from "./pages/Dashboard";
 import MobileManagement from "./pages/MobileManagement";
 import ProductList from "./pages/ProductList";
 import AddProduct from "./pages/AddProduct";
+import CategoryManagement from "./pages/CategoryManagement";
 import Sales from "./pages/Sales";
 import DepositWithdraw from "./pages/DepositWithdraw";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 
 const App = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+  // Layout wrapper component for authenticated pages
+  const LayoutWrapper = ({ children }) => (
+    <>
+      <Sidebar isMobileOpen={isMobileMenuOpen} toggleMobileMenu={toggleMobileMenu} />
+      {isMobileMenuOpen && (
+        <div className="mobile-overlay active" onClick={closeMobileMenu}></div>
+      )}
+      <div className="main-content">
+        <Navbar toggleMobileMenu={toggleMobileMenu} />
+        <div className="content-area">{children}</div>
+      </div>
+    </>
+  );
+
   return (
     <>
       <Routes>
@@ -28,13 +53,9 @@ const App = () => {
           element={
             <ProtectedRoute>
               <div className="app-container">
-                <Sidebar />
-                <div className="main-content">
-                  <Navbar />
-                  <div className="content-area">
-                    <Dashboard />
-                  </div>
-                </div>
+                <LayoutWrapper>
+                  <Dashboard />
+                </LayoutWrapper>
               </div>
             </ProtectedRoute>
           }
@@ -45,13 +66,9 @@ const App = () => {
           element={
             <ProtectedRoute>
               <div className="app-container">
-                <Sidebar />
-                <div className="main-content">
-                  <Navbar />
-                  <div className="content-area">
-                    <MobileManagement />
-                  </div>
-                </div>
+                <LayoutWrapper>
+                  <MobileManagement />
+                </LayoutWrapper>
               </div>
             </ProtectedRoute>
           }
@@ -62,13 +79,9 @@ const App = () => {
           element={
             <ProtectedRoute>
               <div className="app-container">
-                <Sidebar />
-                <div className="main-content">
-                  <Navbar />
-                  <div className="content-area">
-                    <ProductList />
-                  </div>
-                </div>
+                <LayoutWrapper>
+                  <ProductList />
+                </LayoutWrapper>
               </div>
             </ProtectedRoute>
           }
@@ -79,13 +92,22 @@ const App = () => {
           element={
             <ProtectedRoute>
               <div className="app-container">
-                <Sidebar />
-                <div className="main-content">
-                  <Navbar />
-                  <div className="content-area">
-                    <AddProduct />
-                  </div>
-                </div>
+                <LayoutWrapper>
+                  <AddProduct />
+                </LayoutWrapper>
+              </div>
+            </ProtectedRoute>
+          }
+        />
+        
+        <Route
+          path="/categories"
+          element={
+            <ProtectedRoute>
+              <div className="app-container">
+                <LayoutWrapper>
+                  <CategoryManagement />
+                </LayoutWrapper>
               </div>
             </ProtectedRoute>
           }
@@ -96,13 +118,9 @@ const App = () => {
           element={
             <ProtectedRoute>
               <div className="app-container">
-                <Sidebar />
-                <div className="main-content">
-                  <Navbar />
-                  <div className="content-area">
-                    <Sales />
-                  </div>
-                </div>
+                <LayoutWrapper>
+                  <Sales />
+                </LayoutWrapper>
               </div>
             </ProtectedRoute>
           }
@@ -113,13 +131,9 @@ const App = () => {
           element={
             <ProtectedRoute>
               <div className="app-container">
-                <Sidebar />
-                <div className="main-content">
-                  <Navbar />
-                  <div className="content-area">
-                    <DepositWithdraw />
-                  </div>
-                </div>
+                <LayoutWrapper>
+                  <DepositWithdraw />
+                </LayoutWrapper>
               </div>
             </ProtectedRoute>
           }
@@ -130,13 +144,9 @@ const App = () => {
           element={
             <ProtectedRoute>
               <div className="app-container">
-                <Sidebar />
-                <div className="main-content">
-                  <Navbar />
-                  <div className="content-area">
-                    <Reports />
-                  </div>
-                </div>
+                <LayoutWrapper>
+                  <Reports />
+                </LayoutWrapper>
               </div>
             </ProtectedRoute>
           }
@@ -147,13 +157,9 @@ const App = () => {
           element={
             <ProtectedRoute>
               <div className="app-container">
-                <Sidebar />
-                <div className="main-content">
-                  <Navbar />
-                  <div className="content-area">
-                    <Settings />
-                  </div>
-                </div>
+                <LayoutWrapper>
+                  <Settings />
+                </LayoutWrapper>
               </div>
             </ProtectedRoute>
           }

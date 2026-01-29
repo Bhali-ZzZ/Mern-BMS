@@ -614,26 +614,332 @@ tbody tr:last-child td {
   background: var(--text-light);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .sidebar {
-    width: 200px;
+/* Mobile Menu Button */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--primary-color);
+  cursor: pointer;
+  padding: 8px;
+  margin-right: 12px;
+}
+
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+}
+
+.mobile-overlay.active {
+  display: block;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
   }
 
+  .navbar-left h1 {
+    font-size: 16px;
+  }
+  
+  .stat-value {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Mobile Menu Button */
+  .mobile-menu-btn {
+    display: block;
+    order: 1;
+    flex-shrink: 0;
+  }
+
+  /* Sidebar - Hidden by default on mobile */
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 999;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.mobile-open {
+    left: 0;
+  }
+
+  /* Main Content - Full width on mobile */
+  .main-content {
+    width: 100%;
+  }
+
+  /* Navbar Adjustments */
+  .navbar {
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .navbar-left {
+    display: none !important;
+  }
+
+  /* Search Bar - Always Visible and Full Width */
+  .navbar-search-container {
+    order: 3;
+    flex: 1 1 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  
+  .navbar .search-box {
+    display: flex !important;
+    width: 100%;
+  }
+  
+  .navbar .search-box input {
+    font-size: 14px !important;
+    padding: 10px 12px 10px 38px !important;
+  }
+  
+  .navbar .search-box > span:first-child {
+    font-size: 16px;
+    left: 12px !important;
+  }
+
+  /* Logout Button - Visible and Properly Sized */
+  .navbar-right {
+    order: 2;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .navbar-right > span {
+    display: none !important;
+  }
+
+  .navbar-right button {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Content Area */
+  .content-area {
+    padding: 12px;
+  }
+
+  /* Dashboard Stats */
   .dashboard-stats {
     grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
   }
 
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+  }
+
+  /* Grid Layouts */
   .grid-2,
   .grid-3 {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Form Adjustments */
+  .form-container {
+    padding: 20px;
   }
 
   .form-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-header h2 {
+    font-size: 20px;
+  }
+
+  /* Table Responsiveness */
+  .table-container {
+    overflow-x: auto;
+  }
+
+  .table-header {
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  th, td {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  /* Section Padding */
+  .section {
+    padding: 16px;
+  }
+
+  .section-header h3 {
+    font-size: 16px;
+  }
+
+  /* Activity Items */
+  .activity-item {
+    padding: 12px;
+  }
+
+  .activity-item h4 {
+    font-size: 13px;
+  }
+
+  .activity-item p {
+    font-size: 12px;
+  }
+
+  /* Alert */
+  .alert {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  /* Profit Display */
+  .profit-display {
+    padding: 16px;
+  }
+
+  .profit-display h3 {
+    font-size: 14px;
+  }
+
+  .profit-display .amount {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra Small Devices */
+  .navbar-left h1 {
+    font-size: 12px;
+  }
+
+  .dashboard-stats {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-card-header h3 {
+    font-size: 12px;
+  }
+
+  .stat-icon {
+    font-size: 20px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .stat-label {
+    font-size: 11px;
   }
 
   .content-area {
+    padding: 10px;
+  }
+
+  .form-container {
     padding: 16px;
+  }
+
+  .form-header h2 {
+    font-size: 18px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .section {
+    padding: 12px;
+  }
+
+  .activity-item {
+    padding: 10px;
   }
 }
